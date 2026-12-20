@@ -1,0 +1,27 @@
+{
+  "name": "szofurkesz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Szófürkész: a Hungarian Wordle clone",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fetch-data": "node scripts/fetch-data.ts",
+    "words": "node scripts/build-words.ts",
+    "candidates": "node scripts/answer-candidates.ts",
+    "simulate": "node scripts/simulate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

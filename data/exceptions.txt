@@ -1,0 +1,19 @@
+# Hand-maintained letter splits: a word, then its letters separated by spaces.
+#
+# A split listed here replaces the computed one and counts as certain. Use it for compound words whose
+# boundary falls inside a digraph and the dictionary does not mark it, and to confirm the greedy split of
+# words the build flags as possible compounds (`npm run words -- --verbose` lists them).
+
+# Compound boundary inside a digraph
+házsor h á z s o r
+mézsör m é z s ö r
+őzsuta ő z s u t a
+pácsó p á c s ó
+község k ö z s é g
+
+# Greedy split confirmed: the word only looks like a compound
+asszír a sz sz í r
+lucsok l u cs o k
+mázsál m á zs á l
+mázsás m á zs á s
+poncsó p o n cs ó

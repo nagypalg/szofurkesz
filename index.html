@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="description" content="Szófürkész: magyar szókitaláló játék. Találd ki az ötbetűs szót!" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121213" media="(prefers-color-scheme: dark)" />
+    <title>Szófürkész</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div class="header-side">
+          <button type="button" class="icon-button" id="help-button" aria-label="Súgó" title="Súgó">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <h1 class="title">Szófürkész</h1>
+        <div class="header-side">
+          <button type="button" class="icon-button" id="stats-button" aria-label="Statisztika" title="Statisztika">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="icon-button" id="settings-button" aria-label="Beállítások" title="Beállítások">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="modes" role="group" aria-label="Játékmód">
+        <button type="button" class="mode" data-mode="daily" aria-pressed="true">Napi szó</button>
+        <button type="button" class="mode" data-mode="practice" aria-pressed="false">Gyakorlás</button>
+      </div>
+      <main class="main">
+        <div class="board-container">
+          <div class="board" id="board" aria-label="Tippek"></div>
+        </div>
+        <div class="keyboard" id="keyboard" aria-label="Billentyűzet"></div>
+      </main>
+      <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+      <div class="visually-hidden" id="announcer" aria-live="polite"></div>
+      <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+          <h2 id="dialog-title"></h2>
+          <button type="button" class="icon-button" id="dialog-close" aria-label="Bezárás" title="Bezárás">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dialog-body" id="dialog-body"></div>
+        <div class="toasts" id="dialog-toasts" role="status" aria-live="polite"></div>
+      </dialog>
+      <noscript>A játékhoz engedélyezd a JavaScriptet.</noscript>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

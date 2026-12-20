@@ -1,0 +1,648 @@
+# Answer candidates rejected during review, with the reason. Still valid guesses.
+adódó  # participle
+adott  # participle or inflected form
+after  # unassimilated foreign/slang
+ágytál  # obscure or technical
+ajtós  # ad hoc
+ájult  # Participle/past tense of 'ájul'
+akadt  # Past tense of 'akad'
+akaró  # participle
+akita  # dog breed, foreign/obscure
+akkád  # obscure ethnonym
+akril  # technical
+alakú  # Mostly used as the second part of compounds, not on its own
+alant  # archaic, literary or regional
+alias  # foreign/technical
+alkesz  # slang clipping
+alóli  # derived form
+aludt  # Past tense of 'alszik'
+aluli  # Rare suffix-like form
+ámbár  # archaic, literary or regional
+amire  # Case form of the relative pronoun 'ami' (onto which)
+amoda  # archaic/dialectal
+anime  # unassimilated foreign word
+anyjuk  # possessive form
+anyuci  # Colloquial diminutive of anya
+aorta  # medical jargon
+apjuk  # possessive form
+apuci  # slang or colloquial
+áradó  # participle
+áradt  # inflected past form
+arámi  # obscure
+argon  # technical/scientific term
+árgus  # rare, mostly in idiom
+arról  # Case form of the pronoun 'az' (about that)
+attól  # Case form of the pronoun 'az' (from that)
+aurát  # accusative of aura
+ázott  # Past tense/participle of 'ázik'
+babás  # ad hoc
+bábos  # rare
+bacon  # Unassimilated foreign word
+bagázs  # slang or colloquial
+balin  # obscure fish name
+balog  # archaic/dialectal; also a surname
+balos  # slang or colloquial
+bambi  # brand/proper name origin
+bandzsa  # slang or colloquial
+bankó  # slang or colloquial
+báros  # ad hoc
+batár  # archaic
+bátyus  # Archaic and uncommon
+bétel  # obscure (betel)
+betűs  # ad hoc -s adjective
+bibis  # colloquial/rare
+bicaj  # slang or colloquial
+birok  # inflected form of bír
+bites  # colloquial
+blatt  # slang/foreign
+blöki  # colloquial
+blues  # Unassimilated foreign word
+bocsesz  # Slang/non-standard
+bogyós  # ad hoc -s adjective
+bomló  # participle, inflected form of bomlik
+bontó  # participle or inflected form
+borscs  # foreign dish
+botox  # brand name
+bödön  # obscure or technical
+böhöm  # slang or colloquial
+bököd  # inflected/colloquial
+bőrös  # ad hoc -s adjective
+brávó  # variant spelling
+break  # unassimilated English word
+brill  # Rare/slang
+bubis  # ad hoc
+bugyis  # ad hoc colloquial
+buksi  # slang or colloquial
+buksza  # slang or colloquial
+bulis  # colloquial
+bulla  # obscure/technical
+bunyós  # slang
+buszos  # colloquial
+bután  # chemical jargon
+butus  # colloquial, uncommon
+büfés  # colloquial
+bünti  # Slang
+bürök  # obscure plant name
+bűzlő  # participle
+cápás  # ad hoc adjective
+carte  # foreign
+céges  # colloquial ad hoc adjective
+célzó  # participle, not common headword
+cerka  # slang
+cézár  # Proper noun
+cicás  # ad hoc
+cicis  # ad hoc -s adjective
+cigis  # colloquial
+cikis  # Slang
+cipős  # ad hoc
+cirka  # colloquial loan
+ciszta  # obscure or technical
+colon  # technical/foreign
+colos  # Colloquial/uncommon
+curie  # Technical unit, foreign spelling
+csajos  # colloquial slang
+csajszi  # slang
+csalit  # archaic, reads as accusative
+csápos  # ad hoc -s adjective
+cseles  # colloquial
+csicska  # slang or colloquial
+csikiz  # Colloquial, non-standard
+csilis  # ad hoc
+csokis  # colloquial ad hoc -s adjective
+csókos  # ad hoc -s adjective
+csörge  # obscure
+csőrös  # ad hoc -s adjective
+csurig  # archaic, literary or regional
+csurom  # bound form, not standalone
+csüngő  # participle or inflected form
+dalia  # rare/archaic
+dalos  # ad hoc -s adjective
+darts  # foreign word
+dauer  # Dated loanword
+dedós  # slang
+depis  # slang
+detox  # unassimilated loan
+dettó  # colloquial loan, uncommon
+devon  # geological jargon / proper noun
+dilis  # slang or colloquial
+diner  # foreign word
+dogos  # slang
+dolcsi  # Slang word
+donna  # Unassimilated foreign word
+dögös  # slang or colloquial
+drill  # unassimilated loanword
+droid  # foreign/sci-fi jargon
+dudás  # ad hoc -s adjective
+dumál  # slang or colloquial
+dumás  # slang or colloquial
+dumcsi  # slang
+dundi  # slang or colloquial
+dzsekis  # ad hoc adjective
+ebola  # Proper noun-derived disease name
+edzett  # Past tense/participle of edz
+efelé  # archaic, literary or regional
+égető  # participle
+egyező  # participle
+egyszáz  # Uncommon compound numeral
+éhező  # participle
+elébb  # archaic/dialectal form of előbb
+elébe  # inflected postposition form
+éledt  # past tense of éled
+eleji  # colloquial/non-standard
+email  # Foreign/non-standard spelling (e-mail)
+emelt  # participle/past form of emel
+emitt  # archaic, literary or regional
+enter  # unassimilated foreign word
+épülő  # participle
+eredő  # participle or inflected form
+eredt  # past tense of ered
+erika  # Proper name (heather sense obscure)
+érmés  # ad hoc adjective
+erről  # Case form of the pronoun 'ez' (about this)
+estes  # ad hoc
+estés  # ad hoc
+estet  # Accusative of 'est'
+etióp  # rare form vs etiópiai
+ettől  # Inflected (ablative) form of pronoun 'ez'
+eurós  # ad hoc
+evett  # Past tense of 'eszik'
+ezren  # Inflected numeral form
+eztán  # archaic, literary or regional
+fájós  # colloquial
+farad  # technical unit; verb form is 'fárad'
+farba  # inflected form
+fater  # Slang
+fault  # foreign word
+fejet  # Accusative of fej
+fejez  # bound verb stem, not used standalone
+fejős  # colloquial
+fekvő  # Participle form of fekszik
+félbe  # preverb, not a standalone headword
+fénylő  # participle, not lexicalized
+fertő  # also proper noun; obscure sense
+fincsi  # slang, colloquial
+fingó  # participle, not lexicalized
+firma  # colloquial
+fiúka  # Diminutive, uncommon
+flanc  # slang or colloquial
+flint  # obscure/proper-noun-like
+focis  # colloquial
+fogat  # likely read as accusative of fog
+fogva  # participle or inflected form
+fojtó  # participle or inflected form
+folyós  # rare
+fondü  # rare loanword
+forgó  # participle or inflected form
+forte  # foreign/technical
+fószer  # Slang
+foton  # technical/scientific term
+fölső  # Non-standard variant of felső
+főzős  # ad hoc -s adjective
+frank  # proper name
+frigó  # colloquial/rare
+fuser  # slang
+fűlik  # uncommon
+fűzős  # ad hoc -s adjective
+gajra  # slang, non-standard
+gamma  # obscure or technical
+ganéj  # obscure or technical
+gátló  # Participle form
+gatyás  # colloquial
+gauss  # technical unit
+gázos  # slang/ad hoc
+gebasz  # slang
+gemma  # obscure/technical
+genom  # technical jargon
+gimis  # colloquial slang
+girnyó  # slang
+gizda  # slang, uncommon
+gólem  # Mythological, uncommon
+golyós  # ad hoc -s adjective
+górcső  # archaic, literary or regional
+gouda  # proper noun/cheese brand origin
+gödény  # archaic, literary or regional
+grand  # Foreign word that hasn't been absorbed into Hungarian
+gumis  # ad hoc -s adjective
+guszta  # slang or colloquial
+gyagyás  # slang
+gyilok  # archaic/literary
+gyönge  # non-standard spelling of gyenge
+gyufás  # ad hoc -s adjective
+gyújtó  # participle
+habzó  # participle or inflected form
+hajaj  # interjection, nonstandard
+hajaz  # archaic, literary or regional
+hajtó  # participle-like, ambiguous
+hakni  # slang
+hálós  # ad hoc -s adjective
+hanta  # obscure
+hányan  # participle or inflected form
+hányas  # inflected/question form, ambiguous
+hányat  # inflected form
+hányós  # colloquial
+hapci  # interjection of a sound
+hapsi  # slang
+hatan  # participle or inflected form
+hékás  # slang or colloquial
+hekus  # slang
+helyre  # Inflected (sublative) form of 'hely'
+hepaj  # slang
+hertz  # technical unit
+heten  # participle or inflected form
+hetyeg  # colloquial
+hidra  # mythological/zoological term, not common
+hindi  # language name/foreign
+hitet  # Read as the accusative of hit
+hívat  # causative form, less suitable
+híven  # archaic, literary or regional
+hokis  # colloquial
+honol  # archaic/literary
+hoppsz  # nonstandard spelling
+hozat  # verb form, rare
+hozzá  # Personal-suffixed form of 'to' (to him/her/it)
+hulló  # non-lexicalized participle
+húszan  # inflected numeral form
+húzós  # colloquial slang
+hülyít  # colloquial
+hülyül  # colloquial
+ideig  # Inflected (terminative) form of 'idő'
+idéző  # participle or inflected form
+ígérő  # participle
+iható  # participle
+illés  # proper noun
+inges  # ad hoc
+innét  # non-standard variant of innen
+ítélő  # participle
+itóka  # archaic/humorous rare
+itten  # dialectal/non-standard
+ivott  # Past tense of 'iszik'
+járom  # reads as conjugated form of jár
+járta  # Past tense of jár
+játszó  # participle
+javak  # plural form
+jófiú  # Not a standard single-word spelling
+jógás  # ad hoc
+jogsi  # slang abbreviation
+joker  # Foreign spelling (Hungarian spelling is dzsoker)
+jótét  # archaic/obscure
+joule  # Unassimilated foreign unit name
+jövet  # adverbial participle, not headword
+júdás  # derived from a proper noun
+jutás  # uncommon derived noun
+kacsás  # ad hoc -s adjective
+kajál  # slang
+kajás  # colloquial slang
+kajol  # slang
+kakil  # baby talk
+kakis  # childish colloquial
+kandi  # colloquial
+kanta  # Obscure
+kanül  # medical jargon
+kapás  # ad hoc -s adjective
+kappa  # Greek letter name, obscure
+kapta  # Past tense of kap
+kaszás  # less common
+kávés  # ad hoc -s adjective
+kégli  # slang
+keltő  # non-lexicalized participle
+kémes  # ad hoc adjective
+kenti  # slang/obscure
+képed  # possessive of kép / rare verb
+kéret  # inflected/causative form
+késes  # Uncommon derived form
+kevély  # archaic, literary or regional
+kígyós  # ad hoc
+kilós  # ad hoc -s adjective
+kinin  # technical
+klotyó  # slang
+knapp  # colloquial/dialectal loan
+kokós  # slang
+kólás  # ad hoc
+kolesz  # slang or colloquial
+kómás  # colloquial slang
+komcsi  # slang
+kondi  # slang or colloquial
+kongó  # participle
+korgó  # participle
+koris  # slang
+koton  # slang
+kőfej  # not a standard headword
+kölök  # slang or colloquial
+köpés  # obscure
+köpős  # ad hoc
+körös  # ad hoc
+közbe  # Inflected form or verb prefix, not a standalone headword
+közre  # preverb, not a standalone headword
+közti  # Inflected or variant form of között
+krach  # rare foreign spelling
+krill  # rare
+kroki  # rare/technical
+krupp  # technical/proper noun
+kujon  # archaic
+kukás  # colloquial
+kunszt  # colloquial German loan, non-standard
+kutyás  # ad hoc -s adjective
+küldő  # participle
+küzdő  # participle
+lábad  # Possessive of láb
+lakol  # archaic, literary or regional
+lator  # archaic
+látszó  # participle
+leges  # only a prefix (leges-legjobb), not standalone
+légző  # Participle form
+leíró  # participle or inflected form
+lengő  # Participle form
+lépes  # ad hoc -s adjective
+lépet  # accusative of lép
+ligás  # jargon
+light  # unassimilated English word
+lobos  # obscure/technical
+lógós  # slang or colloquial
+lopós  # colloquial
+lufis  # ad hoc
+lukas  # Non-standard spelling of lyukas
+lumen  # technical term
+lúzer  # slang loanword
+macis  # ad hoc -s adjective
+macsek  # slang or colloquial
+macsós  # ad hoc colloquial
+magán  # Commonly read as an inflected form of maga
+magos  # ad hoc
+makaó  # card game/proper noun, obscure
+mamus  # slang, uncommon
+mandzsu  # rare
+manus  # slang
+manusz  # slang
+marat  # technical/obscure
+maris  # slang
+maszek  # slang or colloquial
+mázsás  # ad hoc -s adjective
+melák  # colloquial
+melasz  # technical, uncommon
+melós  # slang
+menés  # uncommon
+ménkű  # archaic/dialectal
+menti  # inflected verb form / suffixal adjective
+mered  # reads as possessive/inflected
+midőn  # archaic, literary or regional
+milla  # Slang
+minor  # technical/foreign
+mogul  # Uncommon
+mondó  # participle, not common headword
+morgó  # Participle form
+morze  # proper-noun derived/technical
+mozgó  # participle or inflected form
+mozis  # colloquial
+muksó  # slang/obscure
+múlta  # inflected form
+multi  # slang or colloquial
+muris  # slang or colloquial
+muter  # slang
+művér  # obscure
+nafta  # obscure/technical
+nandu  # obscure
+négyen  # participle or inflected form
+netes  # colloquial ad hoc
+nexus  # rare foreign word
+nézve  # Adverbial participle of 'néz'
+nihil  # obscure
+nitro  # Abbreviation/jargon
+nohát  # Non-standard spelling (no hát)
+nyafka  # colloquial, uncommon
+nyelet  # accusative/obscure
+nyugis  # slang or colloquial
+nyugvó  # participle
+nyújtó  # participle
+nyuszis  # ad hoc
+nyuszkó  # colloquial diminutive
+nyüves  # obscure or technical
+nyüzsgő  # participle
+okozó  # participle, not lexicalized
+onnét  # Dialectal variant of onnan
+orvul  # archaic, literary or regional
+ottan  # archaic/dialectal
+ótvar  # slang; obscure in its literal sense
+öcskös  # slang, uncommon
+ödéma  # obscure or technical
+ölelő  # participle
+öltet  # rare/inflected-looking
+önnön  # not standalone headword
+őriző  # Participle, not a headword
+őszülő  # participle
+övező  # participle
+pacák  # slang or colloquial
+pajti  # Informal slang word
+pályás  # ad hoc
+papus  # colloquial/rare
+páran  # Inflected form (pár + -an)
+parás  # slang
+parfé  # rare loan
+paris  # obscure/proper-noun-like
+párszi  # obscure
+pasas  # Slang
+pasis  # slang
+paszuly  # archaic, literary or regional
+páter  # obscure or technical
+peder  # archaic/rare
+pelus  # slang or colloquial
+penna  # archaic
+petit  # typographic jargon / foreign word
+pézsma  # obscure or technical
+piano  # Foreign/musical term
+picur  # slang or colloquial
+pilla  # rare/poetic
+pipás  # ad hoc
+pisis  # childish slang
+pités  # ad hoc
+placc  # slang or colloquial
+platt  # obscure
+pofás  # colloquial
+pólós  # ad hoc
+pólyás  # derived adjective/noun, borderline
+popsi  # Colloquial body term
+potom  # archaic, literary or regional
+pozőr  # rare loanword
+pöcök  # obscure or technical
+pörgő  # participle or inflected form
+primo  # unassimilated foreign
+prion  # scientific jargon
+prior  # rare/technical loanword
+priusz  # Uncommon jargon
+proli  # slang clipping
+pupák  # colloquial, uncommon
+racsni  # slang/technical
+radon  # technical/scientific term
+rajta  # Personal-suffixed form of 'on' (on him/her/it)
+ramaty  # slang or colloquial
+ranch  # Unassimilated foreign word
+rangú  # bound adjective form, not standalone
+raszta  # foreign/slang
+régre  # inflected form
+rehab  # informal clipping
+rejlő  # non-lexicalized participle
+rejtő  # participle/proper noun
+rendű  # suffix-like, not standalone
+repes  # literary/rare
+rezgő  # participle or inflected form
+ringó  # participle
+rinyál  # Slang
+rizses  # ad hoc -s adjective
+romló  # Participle form
+rontó  # participle, not lexicalized
+röhej  # slangy/colloquial
+röpcsi  # Slang
+röpül  # archaic, literary or regional
+ruhás  # ad hoc -s adjective
+rumos  # ad hoc
+rúpia  # rare foreign currency
+rusnya  # colloquial
+rútul  # archaic/inflected
+rúzsos  # ad hoc -s adjective
+sajgó  # Participle form
+salsa  # foreign word
+sávos  # ad hoc -s adjective
+sejtő  # participle
+selma  # proper name / not a common word
+shake  # unassimilated foreign word
+sírós  # colloquial
+slukk  # slang
+slussz  # colloquial
+smafu  # Slang
+snack  # unassimilated foreign word
+snassz  # slang or colloquial
+snitt  # slang or colloquial
+sógun  # rare foreign term
+sóher  # Slang
+sorba  # inflected form of sor
+soros  # ad hoc -s adjective
+sörös  # ad hoc -s adjective
+spéci  # slang/non-standard
+spiné  # slang
+spion  # archaic loanword
+spori  # slang
+spuri  # slang
+steak  # unassimilated foreign spelling
+sújtó  # participle
+sulis  # colloquial slang
+sumer  # obscure ethnonym
+summa  # Archaic/Latin
+surmó  # Slang
+suska  # slang/obscure
+sütis  # colloquial ad hoc -s adjective
+szájas  # colloquial
+szajré  # slang
+szálas  # ad hoc -s adjective
+számba  # inflected form (illative of szám)
+számra  # inflected form of szám
+szarin  # technical
+százan  # inflected numeral form
+széder  # uncommon
+szeget  # accusative of szeg
+szekál  # slang or colloquial
+székel  # technical (medical)
+székes  # ad hoc -s adjective
+szerkó  # Slang
+szerva  # jargon
+szigma  # Greek letter, technical
+szimpi  # slang
+szinusz  # technical
+szirén  # Uncommon/nonstandard form (sziréna is standard)
+szívat  # Slang
+szobás  # ad hoc -s adjective
+szódás  # ad hoc
+szófia  # proper noun (Szófia)
+szójás  # ad hoc
+szonár  # Technical
+szószos  # ad hoc
+szöges  # ad hoc -s adjective
+szőlős  # ad hoc -s adjective
+sztrók  # Slang/non-standard
+szufla  # slang or colloquial
+szundi  # colloquial
+tálka  # diminutive
+talon  # Uncommon
+tályog  # obscure or technical
+tamil  # obscure
+tanti  # colloquial
+tapas  # unassimilated foreign word
+tárat  # accusative of tár / obscure
+tarja  # possessive-looking/regional cut name
+tarot  # Foreign word
+tekés  # ad hoc
+telve  # Adverbial participle form
+tente  # baby talk
+teper  # colloquial/rare
+termő  # Participle form
+terra  # foreign/obscure
+tesla  # unit/brand/proper noun
+testű  # bound compound element, not standalone
+tétet  # accusative of tét / causative verb, ambiguous
+tetkó  # Slang
+tetős  # ad hoc -s adjective
+tetsző  # participle
+tévés  # colloquial
+théta  # Greek letter, technical
+tiltó  # participle or inflected form
+tipli  # Slang
+tízen  # participle or inflected form
+token  # Unassimilated foreign/technical
+toros  # ad hoc -s adjective
+tórusz  # technical
+töret  # inflected/obscure
+tövig  # Inflected form of 'tő' (terminative case)
+trade  # English word
+trapp  # slang or colloquial
+treff  # technical card term
+troll  # loanword/slang
+tropa  # slang or colloquial
+trotty  # slang, obscure
+trutyi  # slang
+tudor  # proper noun / archaic
+tudta  # Past tense of the verb 'tud'
+tünde  # rare/proper-name-like fantasy term
+tűnés  # colloquial/rude (tűnés!), not a dictionary noun
+tűzet  # reads as accusative of tűz; obscure verb
+ugató  # participle
+uncia  # rare unit
+utaló  # participle, not lexicalized
+útján  # inflected form of út
+üdvöz  # not standalone
+üszkös  # obscure or technical
+üzbég  # non-standard spelling (üzbég vs üzbek)
+üzenő  # participle
+vágyat  # Accusative form of vágy
+vajmi  # archaic, literary or regional
+valló  # participle
+várat  # Accusative of vár
+varga  # archaic, mainly surname
+varos  # ad hoc
+varró  # participle, not standalone headword
+várta  # Past tense of vár
+vécés  # ad hoc colloquial
+végbe  # preverb, not a standalone headword
+végző  # participle
+vénás  # Technical
+verda  # slang
+vérző  # participle or inflected form
+veszik  # Plural form of 'vesz' (they take)
+vezír  # obscure or technical
+vidor  # proper name
+vivát  # archaic
+vokál  # jargon
+volta  # inflected form (vol + -ta)/technical
+xenon  # technical
+xerox  # brand
+zabos  # colloquial/slang
+zajló  # participle
+zárat  # accusative/causative form
+zefír  # rare
+zengő  # participle
+ziher  # Slang loanword
+zörgő  # participle or inflected form
+zumba  # brand
+zúzós  # colloquial ad hoc
+zűrös  # colloquial
+zsákos  # ad hoc
+zsarus  # slang
+zsebes  # ad hoc
+zselés  # ad hoc -s adjective

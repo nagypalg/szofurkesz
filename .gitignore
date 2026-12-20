@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Downloaded sources: `npm run fetch-data`
+data/raw/
