@@ -159,6 +159,7 @@ Tests cover the cases that are easy to get wrong:
 - **`.,` is rejected at the `,`:** the row shakes as soon as the sequence becomes invalid, and the next key is typed normally, so `.,o` types `o`.
 - **Doubled digraphs typed out are accepted:** SZ SZ on the on-screen keyboard gives `aszszony`, which is looked up as *asszony*.
 - **The daily order is append-only** (`scripts/lib/daily-order.ts`): rebuilding the word lists keeps every word on its day, gives the day of a removed answer to a new one, and appends the other new answers in a seeded shuffle. The build warns if a day already played changes.
+- **New practice word at any time:** the *Új szó* button next to the mode tabs. A game without guesses is simply replaced; one with guesses asks for confirmation, counts as a loss in the practice stats and shows the answer.
 - **Launch date: 2026-12-20** (`LAUNCH_DATE` in `src/config.ts`).
 
 ## 12. Deferred ideas

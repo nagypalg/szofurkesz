@@ -69,6 +69,7 @@ export class App {
     for (const button of document.querySelectorAll<HTMLElement>('[data-mode]')) {
       button.addEventListener('click', () => this.#setMode(button.dataset.mode as Mode));
     }
+    byId('new-practice').addEventListener('click', () => this.#newPracticeRequested());
     document.addEventListener('visibilitychange', () => this.#checkDay());
     // Another tab saved: take its state, so that saving here does not overwrite its progress.
     window.addEventListener('storage', (event) => {
@@ -135,6 +136,7 @@ export class App {
     for (const button of document.querySelectorAll<HTMLElement>('[data-mode]')) {
       button.setAttribute('aria-pressed', String(button.dataset.mode === this.#mode));
     }
+    byId('new-practice').hidden = this.#mode !== 'practice';
   }
 
   #setMode(mode: Mode): void {
@@ -260,6 +262,34 @@ export class App {
   #startPractice(): void {
     this.#practice = this.#newPracticeGame();
     if (this.#mode === 'practice') this.#render();
+  }
+
+  /**
+   * A new practice word before the current game is over. A game with guesses counts as lost once confirmed,
+   * so that skipping hard words does not raise the win rate; one without guesses is just replaced.
+   */
+  #newPracticeRequested(): void {
+    if (this.#revealing) return;
+    const game = this.#practice;
+    if (game.status !== 'playing' || game.rows.length === 0) {
+      this.#startPractice();
+      return;
+    }
+    const giveUp = () => {
+      this.#dialog.close();
+      this.#state.practice.stats = recordPractice(this.#state.practice.stats, false, game.rows.length);
+      toast(`A szó: ${game.answer.raw.toUpperCase()}`, 3000);
+      this.#startPractice();
+    };
+    this.#dialog.show('Új szó?', [
+      el('p', {}, 'Ha most új szót kérsz, ez a játék vereségnek számít.'),
+      el(
+        'div',
+        { class: 'dialog-actions' },
+        el('button', { type: 'button', class: 'button button-primary', onclick: giveUp }, 'Feladom'),
+        el('button', { type: 'button', class: 'button', onclick: () => this.#dialog.close() }, 'Mégse'),
+      ),
+    ]);
   }
 
   #applySettings(): void {

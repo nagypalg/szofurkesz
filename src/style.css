@@ -135,12 +135,36 @@ button {
   background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
+/* The mode tabs stay centered; the new-game button sits to their right. */
 .modes {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 6px;
   padding: 8px 0 0;
   flex-shrink: 0;
+}
+
+.mode-group {
+  display: flex;
+  grid-column: 2;
+  gap: 6px;
+}
+
+.new-game {
+  justify-self: start;
+  padding: 4px 10px;
+  border: 1px dashed var(--border-filled);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.new-game[hidden] {
+  display: none;
 }
 
 .mode {

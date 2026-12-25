@@ -29,9 +29,12 @@
           </button>
         </div>
       </header>
-      <div class="modes" role="group" aria-label="Játékmód">
-        <button type="button" class="mode" data-mode="daily" aria-pressed="true">Napi szó</button>
-        <button type="button" class="mode" data-mode="practice" aria-pressed="false">Gyakorlás</button>
+      <div class="modes">
+        <div class="mode-group" role="group" aria-label="Játékmód">
+          <button type="button" class="mode" data-mode="daily" aria-pressed="true">Napi szó</button>
+          <button type="button" class="mode" data-mode="practice" aria-pressed="false">Gyakorlás</button>
+        </div>
+        <button type="button" class="new-game" id="new-practice" hidden>Új szó</button>
       </div>
       <main class="main">
         <div class="board-container">
