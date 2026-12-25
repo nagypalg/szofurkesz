@@ -1,3 +1,7 @@
+# License
+
+Szófürkész, code and data, is licensed under the Mozilla Public License 2.0 (`LICENSE`).
+
 # Third-party data
 
 ## Word lists
@@ -7,10 +11,11 @@
 <https://magyarispell.sourceforge.net/>), as distributed in the LibreOffice dictionaries repository
 (commit `74b6ae2a2df22fd9d6e253f0391ac3a67cb7b3f8`). The dictionary is available under the Mozilla Public
 License 2.0 or the GNU Lesser General Public License 3 or later; the derived word lists are made available
-under the same terms.
+under the Mozilla Public License 2.0.
 
-Changes: `scripts/build-words.ts` selects dictionary forms and common derived words of five letters, and
-records how each word splits into letters.
+Changes: `scripts/build-words.ts` selects five-letter dictionary forms, common derived words and verbs with a
+verbal prefix, adds the hand-maintained words in `data/guesses-extra.txt`, and records how each word splits
+into letters.
 
 ## Word frequencies
 

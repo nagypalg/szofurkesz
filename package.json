@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Szófürkész: a Hungarian Wordle clone",
+  "license": "MPL-2.0",
   "engines": {
     "node": ">=23.6"
   },
