@@ -10,13 +10,16 @@ export interface DicEntry {
   morph: Map<string, string[]>;
 }
 
-export interface SuffixRule {
-  /** Characters removed from the end of the word before `add` is appended. */
+export interface AffixRule {
+  /**
+   * Characters removed from the end (suffix) or the start (prefix) of the word before `add` is attached in
+   * their place.
+   */
   strip: string;
   add: string;
   /** Continuation flags: flags of the word the rule makes. */
   flags: string;
-  /** Matches the end of the words the rule applies to; null for any word. */
+  /** Matches the end (suffix) or the start (prefix) of the words the rule applies to; null for any word. */
   condition: RegExp | null;
   morph: Map<string, string[]>;
 }
@@ -25,7 +28,9 @@ export interface Hunspell {
   /** Single-value .aff directives, e.g. `NEEDAFFIX` → `u`. */
   directives: Map<string, string>;
   /** Suffix rules by flag. */
-  suffixes: Map<string, SuffixRule[]>;
+  suffixes: Map<string, AffixRule[]>;
+  /** Prefix rules by flag. */
+  prefixes: Map<string, AffixRule[]>;
   entries: DicEntry[];
 }
 
@@ -42,14 +47,14 @@ export function readHunspell(affPath: string, dicPath: string): Hunspell {
   const flagAliases: string[] = [];
   const morphAliases: string[] = [];
   const directives = new Map<string, string>();
-  // `SFX <flag> <strip> <add>[/<flags>] <condition> [<morph>]`; the header lines have fewer fields.
-  const suffixLines: string[][] = [];
+  // `SFX|PFX <flag> <strip> <add>[/<flags>] <condition> [<morph>]`; the header lines have fewer fields.
+  const affixLines: string[][] = [];
   for (const line of affLines) {
     const parts = fields(line);
     // `AF <flags> # <n>`
     if (parts[0] === 'AF') flagAliases.push(parts[1]!);
     else if (parts[0] === 'AM') morphAliases.push(utf8(parts.slice(1).join(' ')));
-    else if (parts[0] === 'SFX' && parts.length >= 5) suffixLines.push(parts);
+    else if ((parts[0] === 'SFX' || parts[0] === 'PFX') && parts.length >= 5) affixLines.push(parts);
     else if (parts.length === 2 && /^[A-Z_]+$/.test(parts[0]!) && !directives.has(parts[0]!)) {
       directives.set(parts[0]!, parts[1]!);
     }
@@ -58,19 +63,22 @@ export function readHunspell(affPath: string, dicPath: string): Hunspell {
   flagAliases.shift();
   morphAliases.shift();
 
-  const suffixes = new Map<string, SuffixRule[]>();
-  for (const [, flag, strip, addField, condition, morph = ''] of suffixLines as [string, string, string, string, string, string?][]) {
+  const suffixes = new Map<string, AffixRule[]>();
+  const prefixes = new Map<string, AffixRule[]>();
+  for (const [type, flag, strip, addField, condition, morph = ''] of affixLines as [string, string, string, string, string, string?][]) {
     const [add, flagField = ''] = addField.split('/') as [string, string?];
-    const rule: SuffixRule = {
+    const isPrefix = type === 'PFX';
+    const rule: AffixRule = {
       strip: strip === '0' ? '' : utf8(strip),
       add: add === '0' ? '' : utf8(add),
       flags: /^\d+$/.test(flagField) ? alias(flagAliases, flagField) : flagField,
-      condition: conditionRegExp(utf8(condition)),
+      condition: conditionRegExp(utf8(condition), isPrefix),
       morph: parseMorph(/^\d+$/.test(morph) ? alias(morphAliases, morph) : utf8(morph)),
     };
-    const rules = suffixes.get(flag);
+    const byFlag = isPrefix ? prefixes : suffixes;
+    const rules = byFlag.get(flag);
     if (rules) rules.push(rule);
-    else suffixes.set(flag, [rule]);
+    else byFlag.set(flag, [rule]);
   }
 
   const dicLines = readFileSync(dicPath, 'utf8').split('\n').slice(1);
@@ -87,15 +95,18 @@ export function readHunspell(affPath: string, dicPath: string): Hunspell {
     const morphText = /^\d+$/.test(rest) ? alias(morphAliases, rest) : rest;
     entries.push({ word, flags, morph: parseMorph(morphText) });
   }
-  return { directives, suffixes, entries };
+  return { directives, suffixes, prefixes, entries };
 }
 
-/** Affix conditions are character classes and literal characters anchored at the end of the word. */
-function conditionRegExp(condition: string): RegExp | null {
+/**
+ * Affix conditions are character classes and literal characters, anchored at the end of the word for
+ * suffixes and at the start for prefixes.
+ */
+function conditionRegExp(condition: string, atStart: boolean): RegExp | null {
   if (condition === '.') return null;
   // A hyphen in a class is a literal character, not a range.
   const source = condition.replace(/\[([^\]]*)\]/g, (_, body: string) => `[${body.replace(/-/g, '\\-')}]`);
-  return new RegExp(`(?:${source})$`, 'u');
+  return new RegExp(atStart ? `^(?:${source})` : `(?:${source})$`, 'u');
 }
 
 function alias(list: readonly string[], index: string): string {

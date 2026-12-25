@@ -1,7 +1,8 @@
 // Builds public/words/{guesses,answers}.txt from the Hunspell dictionary (PLAN.md §2–3).
 //
 // Guesses: words with exactly WORD_LENGTH letters and no dropped letters that are either dictionary forms
-// (headwords) or derived from one with a common derivational suffix and attested in the frequency list.
+// (headwords), derived from one with a common derivational suffix, or verbs with a verbal prefix (el|fog),
+// the last two only if attested in the frequency list, plus the words in data/guesses-extra.txt.
 // Answers: data/answers-curated.txt, minus words that are not guesses or whose letter split is uncertain, in
 // daily order: the order of the existing public/words/answers.txt, with new words shuffled in with a fixed seed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -45,7 +46,7 @@ if (!existsSync(affPath) || !existsSync(dicPath)) {
   console.error('data/raw/hu_HU.{aff,dic} missing: run `npm run fetch-data` first.');
   process.exit(1);
 }
-const { directives, suffixes, entries } = readHunspell(affPath, dicPath);
+const { directives, suffixes, prefixes, entries } = readHunspell(affPath, dicPath);
 const excludingFlags = EXCLUDING_FLAG_DIRECTIVES.map((name) => {
   const flag = directives.get(name);
   if (!flag) throw new Error(`hu_HU.aff has no ${name} directive`);
@@ -102,10 +103,21 @@ interface Candidate {
   doubts: Set<string>;
 }
 
-/** Adds a word and its split; a word seen before keeps its first split and collects the doubts. */
-function addCandidate(to: Map<string, Candidate>, word: string, boundaries: readonly number[], doubts: string[]): void {
+/**
+ * Adds a word and its split; a word seen before keeps its first split and collects the doubts. `structured`:
+ * the boundaries come from a dictionary rule, so another compound reading is not a doubt.
+ */
+function addCandidate(
+  to: Map<string, Candidate>,
+  word: string,
+  boundaries: readonly number[],
+  doubts: string[],
+  structured = false,
+): void {
   const letters = splitAt(word, boundaries);
-  for (const k of compoundSuspects(word, boundaries)) doubts.push(`may be a compound ${word.slice(0, k)}|${word.slice(k)}`);
+  if (!structured) {
+    for (const k of compoundSuspects(word, boundaries)) doubts.push(`may be a compound ${word.slice(0, k)}|${word.slice(k)}`);
+  }
   const known = to.get(word);
   if (!known) to.set(word, { letters, doubts: new Set(doubts) });
   else if (known.letters.join(' ') !== letters.join(' ')) {
@@ -124,10 +136,26 @@ for (const entry of entries) {
 }
 const headwordCount = candidates.size;
 
-// Words derived from headwords. The suffix boundary is known, so gaz|ság splits as g·a·z·s·á·g.
+// Words derived from headwords. The suffix boundary is known, so gaz|ság splits as g·a·z·s·á·g, and so is the
+// prefix boundary, so meg|gyón splits as m·e·g·gy·ó·n.
 const derived = new Map<string, Candidate>();
 for (const { entry, boundaries } of headwords) {
   const { word } = entry;
+  if (entry.morph.get('po')?.includes('vrb')) {
+    for (const flag of new Set(entry.flags)) {
+      for (const rule of prefixes.get(flag) ?? []) {
+        // Verbal prefixes only (`ip:PREF`), not e.g. the leg- of superlatives.
+        if (rule.morph.get('ip')?.join() !== 'PREF' || excludingFlags.some((f) => rule.flags.includes(f))) continue;
+        if (!word.startsWith(rule.strip) || (rule.condition && !rule.condition.test(word))) continue;
+        const form = rule.add + word.slice(rule.strip.length);
+        if (candidates.has(form) || !WORD_PATTERN.test(form)) continue;
+        const shift = rule.add.length - rule.strip.length;
+        const formBoundaries = [rule.add.length, ...boundaries.map((b) => b + shift).filter((b) => b > rule.add.length)];
+        // ki|szűr, not kis|zűr: the prefix boundary is the dictionary's, and the verb's own split was checked.
+        if (splitAt(form, formBoundaries).length === WORD_LENGTH) addCandidate(derived, form, formBoundaries, [], true);
+      }
+    }
+  }
   for (const flag of new Set(entry.flags)) {
     for (const rule of suffixes.get(flag) ?? []) {
       if (!rule.morph.get('ds')?.every((ds) => DERIVATIONS.has(ds)) || !isDictionaryForm(rule.morph)) continue;
@@ -147,17 +175,37 @@ for (const [form, candidate] of derived) {
 }
 const derivedCount = candidates.size - headwordCount;
 
+// Hand-added guesses: a word, optionally followed by its letters. Without letters the word gets the computed
+// split, and if that may be wrong, the word is a guess but never an answer.
+const extrasFile = dataPath('guesses-extra.txt');
+for (const { line, text } of readList(extrasFile)) {
+  const [word, ...letters] = text.split(/\s+/) as [string, ...string[]];
+  const where = `data/guesses-extra.txt:${line}`;
+  if (!WORD_PATTERN.test(word)) throw new Error(`${where}: ${word} is not a lowercase Hungarian word`);
+  if (candidates.has(word)) console.warn(`${where}: ${word} is already a word`);
+  if (letters.length === 0) {
+    addCandidate(candidates, word, [], []);
+    continue;
+  }
+  checkLetters(where, word, letters);
+  candidates.set(word, { letters, doubts: new Set() });
+}
+
 // Hand-maintained splits override the computed ones and settle any doubt.
 const exceptionsFile = dataPath('exceptions.txt');
 for (const { line, text } of readList(exceptionsFile)) {
   const [word, ...letters] = text.split(/\s+/);
   const where = `data/exceptions.txt:${line}`;
   if (!word || letters.length === 0) throw new Error(`${where}: expected a word followed by its letters`);
+  checkLetters(where, word, letters);
+  if (!candidates.has(word)) console.warn(`${where}: ${word} is not a word; add it to data/guesses-extra.txt`);
+  candidates.set(word, { letters, doubts: new Set() });
+}
+
+function checkLetters(where: string, word: string, letters: readonly string[]): void {
   const unknown = letters.filter((l) => !LETTERS.has(l));
   if (unknown.length > 0) throw new Error(`${where}: not letters: ${unknown.join(' ')}`);
   if (!spells(letters, word)) throw new Error(`${where}: ${letters.join(' ')} does not spell ${word}`);
-  if (!candidates.has(word)) console.warn(`${where}: ${word} is neither a headword nor a derived word`);
-  candidates.set(word, { letters, doubts: new Set() });
 }
 
 const dropped: ReadonlySet<string> = new Set(DROPPED_LETTERS);
@@ -206,7 +254,7 @@ writeFileSync(wordsPath('guesses.txt'), formatWordList(sortedGuesses));
 writeFileSync(wordsPath('answers.txt'), formatWordList(dailyOrder));
 
 const uncertainGuesses = [...guesses.values()].filter((g) => g.doubts.size > 0);
-console.log(`words: ${headwordCount} headwords of any length, ${derivedCount} derived ${WORD_LENGTH}-letter words`);
+console.log(`words: ${headwordCount} headwords of any length, ${derivedCount} derived or prefixed ${WORD_LENGTH}-letter words`);
 console.log(`guesses: ${sortedGuesses.length} (${droppedGuesses} left out for containing ${DROPPED_LETTERS.join('/')})`);
 console.log(`answers: ${dailyOrder.length}`);
 console.log(`guesses with an uncertain split: ${uncertainGuesses.length} (allowed as guesses, never answers)`);

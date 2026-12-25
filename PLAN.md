@@ -150,11 +150,11 @@ Tests cover the cases that are easy to get wrong:
 
 ## 11. Decisions made during implementation
 
-- **`maxGuesses` = 6.** With 2,453 answers and 5,854 guesses, the solver averages 3.6 guesses and solves every answer within 6 (worst case: one answer needs exactly 6).
+- **`maxGuesses` = 6.** With 2,453 answers and 6,276 guesses, the solver averages 3.6 guesses and solves every answer within 6 (worst case: one answer needs exactly 6).
 - **Q, W and Y keys dropped; X kept.** No answer contains Q, W or a standalone Y, so the 21 guesses that do (e.g. *proxy*, *curry*) were removed. Fifteen answers contain X (*extra*, *index*, *luxus*, …).
 - **Answer curation.** About 3,100 of the most frequent guesses were reviewed. Rejected: inflected forms and unlexicalized participles, rare, archaic, technical or foreign words, proper nouns, slang and ad hoc -s adjectives (`data/answers-rejected.txt`, with reasons). Vulgar, sexual, insulting and sensitive words are kept.
 - **Licenses.** Magyar Ispell is MPL 2.0 or LGPL 3+; the generated word lists carry the same terms. FrequencyWords (OpenSubtitles 2018) is CC BY-SA 4.0 and is used only to rank and filter, never shipped. Attribution: `NOTICE.md` and the help dialog.
-- **Guess list.** Besides headwords, the guesses include words formed from a headword with a common derivational suffix (-ás/-és, -ság/-ség, -s, -ó/-ő, -cska/-cske) that occur at least 5 times in the frequency list, e.g. *futás*, *hűség*, *almás*, *ápoló*. The suffix boundary is known, so *gazság* splits as g·a·z·s·á·g.
+- **Guess list.** Besides headwords, the guesses include words formed from a headword with a common derivational suffix (-ás/-és, -ság/-ség, -s, -ó/-ő, -cska/-cske) that occur at least 5 times in the frequency list, e.g. *futás*, *hűség*, *almás*, *ápoló*. The suffix boundary is known, so *gazság* splits as g·a·z·s·á·g. Likewise verbs with a verbal prefix (the dictionary's `PFX` rules with `ip:PREF`: el-, le-, meg-, ki-, be-, át-, rá-, …), e.g. *elfog*, *lefog*, *kiszűr* (k·i·sz·ű·r, by the prefix boundary). Words no rule produces go in `data/guesses-extra.txt` (word, optionally its letters).
 - **Colors.** Green `#467e40` and gray `#6e7275` with white text, yellow `#c9b458` with dark text (every key label has at least 4.5:1 contrast); high-contrast option: orange `#f5793a` and blue `#85c0f9` with black text. Correct tiles and keys also get a bar, present ones a dot.
 - **`.,` is rejected at the `,`:** the row shakes as soon as the sequence becomes invalid, and the next key is typed normally, so `.,o` types `o`.
 - **Doubled digraphs typed out are accepted:** SZ SZ on the on-screen keyboard gives `aszszony`, which is looked up as *asszony*.

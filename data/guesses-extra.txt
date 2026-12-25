@@ -1,0 +1,6 @@
+# Hand-added guesses: words the dictionary rules don't produce. One per line: the word, optionally followed
+# by its letters separated by spaces.
+#
+# Without letters the word is split greedily (cs, dzs, sz… as one letter). If it may be a compound whose
+# boundary falls inside a digraph, it's accepted as a guess but never chosen as an answer; give the letters to
+# settle it (`házsor h á z s o r`). Rebuild with `npm run words`.
