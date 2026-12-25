@@ -2,12 +2,14 @@
 //
 // Guesses: words with exactly WORD_LENGTH letters and no dropped letters that are either dictionary forms
 // (headwords) or derived from one with a common derivational suffix and attested in the frequency list.
-// Answers: data/answers-curated.txt, minus words that are not guesses or whose letter split is uncertain,
-// shuffled into daily order with a fixed seed.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+// Answers: data/answers-curated.txt, minus words that are not guesses or whose letter split is uncertain, in
+// daily order: the order of the existing public/words/answers.txt, with new words shuffled in with a fixed seed.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ANSWER_SHUFFLE_SEED, DROPPED_LETTERS, WORD_LENGTH } from '../src/config.ts';
+import { dayNumber } from '../src/daily.ts';
 import { LETTERS, splitAt, splitSpans, spells } from '../src/letters.ts';
-import { formatWordList, type WordEntry } from '../src/words.ts';
+import { formatWordList, parseWordList, type WordEntry } from '../src/words.ts';
+import { extendDailyOrder } from './lib/daily-order.ts';
 import { readFrequencies } from './lib/frequency.ts';
 import { hyBoundaries, readHunspell, type DicEntry } from './lib/hunspell.ts';
 import { WORDS_DIR, dataPath, rawPath, wordsPath } from './lib/paths.ts';
@@ -189,7 +191,15 @@ for (const { line, text } of readList(dataPath('answers-curated.txt'))) {
 const collator = new Intl.Collator('hu');
 const byRaw = (a: WordEntry, b: WordEntry) => collator.compare(a.raw, b.raw);
 const sortedGuesses = [...guesses.values()].map(({ raw, letters }) => ({ raw, letters })).sort(byRaw);
-const dailyOrder = shuffle(answers.sort(byRaw), ANSWER_SHUFFLE_SEED);
+const answersFile = wordsPath('answers.txt');
+const previousOrder = existsSync(answersFile) ? parseWordList(readFileSync(answersFile, 'utf8')).map((w) => w.raw) : [];
+const { order: dailyOrder, replaced } = extendDailyOrder(previousOrder, answers, ANSWER_SHUFFLE_SEED);
+const today = dayNumber(Date.now());
+for (const i of replaced) {
+  const change = `day ${i + 1}: ${previousOrder[i]} → ${dailyOrder[i]!.raw}`;
+  if (i + 1 <= today) console.warn(`warning: the answer of a day already played changes (${change})`);
+  else console.log(`answer replaced: ${change}`);
+}
 
 mkdirSync(WORDS_DIR, { recursive: true });
 writeFileSync(wordsPath('guesses.txt'), formatWordList(sortedGuesses));
@@ -211,21 +221,4 @@ console.log(`answers with q/w/x/y: ${rareLetters.join('; ')}`);
 if (rejected.length > 0) {
   console.warn(`\n${rejected.length} curated answers left out:`);
   for (const r of rejected) console.warn(`  ${r}`);
-}
-
-/** Seeded Fisher–Yates shuffle (mulberry32). */
-function shuffle<T>(items: T[], seed: number): T[] {
-  let state = seed >>> 0;
-  const random = () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [items[i], items[j]] = [items[j]!, items[i]!];
-  }
-  return items;
 }

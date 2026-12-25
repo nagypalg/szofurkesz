@@ -21,8 +21,21 @@ export function formatWordList(words: readonly WordEntry[]): string {
 export interface WordData {
   /** In daily order. */
   answers: WordEntry[];
-  /** Every valid guess by raw string, answers included. */
+  /** Every valid guess, answers included, see {@link guessIndex}. */
   guesses: Map<string, WordEntry>;
+}
+
+/**
+ * Every valid guess by the strings that type it: the raw word and its letters written out, which differ for
+ * doubled digraphs (`aszszony` for *asszony*, typed with the SZ key twice).
+ */
+export function guessIndex(words: readonly WordEntry[]): Map<string, WordEntry> {
+  const index = new Map(words.map((w) => [w.raw, w]));
+  for (const w of words) {
+    const spelled = w.letters.join('');
+    if (!index.has(spelled)) index.set(spelled, w);
+  }
+  return index;
 }
 
 export async function loadWords(baseUrl: string): Promise<WordData> {
@@ -33,5 +46,5 @@ export async function loadWords(baseUrl: string): Promise<WordData> {
       return parseWordList(await response.text());
     }),
   );
-  return { answers: answers!, guesses: new Map(guesses!.map((w) => [w.raw, w])) };
+  return { answers: answers!, guesses: guessIndex(guesses!) };
 }

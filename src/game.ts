@@ -20,7 +20,10 @@ export class Game {
   status: GameStatus = 'playing';
   readonly #guesses: ReadonlyMap<string, WordEntry>;
 
-  /** `history`: raw guesses to replay, e.g. from storage. Guesses no longer in the word list are skipped. */
+  /**
+   * `guesses`: valid guesses by every string that types them (see `guessIndex`). `history`: raw guesses to
+   * replay, e.g. from storage. Guesses no longer in the word list are skipped.
+   */
   constructor(answer: WordEntry, guesses: ReadonlyMap<string, WordEntry>, maxGuesses: number, history: readonly string[] = []) {
     this.answer = answer;
     this.maxGuesses = maxGuesses;
@@ -38,7 +41,7 @@ export class Game {
     if (!entry) {
       return { ok: false, reason: splitGreedy(raw).length < this.answer.letters.length ? 'too-short' : 'unknown' };
     }
-    const row: Row = { raw, letters: entry.letters, states: score(entry.letters, this.answer.letters) };
+    const row: Row = { raw: entry.raw, letters: entry.letters, states: score(entry.letters, this.answer.letters) };
     this.rows.push(row);
     if (row.states.every((s) => s === 'correct')) this.status = 'won';
     else if (this.rows.length >= this.maxGuesses) this.status = 'lost';

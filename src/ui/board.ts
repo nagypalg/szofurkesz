@@ -50,6 +50,7 @@ export class Board {
       if (i < letters.length) setTile(tile, letters[i]!, 'tbd');
       else if (i === letters.length && prefix !== null) setTile(tile, prefix, 'pending');
       else setTile(tile, '', 'empty');
+      tile.removeAttribute('role');
       tile.removeAttribute('aria-label');
     });
     const added = tiles[letters.length - 1];
@@ -88,6 +89,8 @@ export class Board {
       const letter = row.letters[i] ?? '';
       const state = row.states[i]!;
       setTile(tile, letter, state);
+      // A role is needed for screen readers to read the label of a div.
+      tile.setAttribute('role', 'img');
       tile.setAttribute('aria-label', `${letter.toUpperCase()}, ${STATE_LABEL[state]}`);
     });
   }

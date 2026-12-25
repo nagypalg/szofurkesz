@@ -155,7 +155,10 @@ Tests cover the cases that are easy to get wrong:
 - **Answer curation.** About 3,100 of the most frequent guesses were reviewed. Rejected: inflected forms and unlexicalized participles, rare, archaic, technical or foreign words, proper nouns, slang and ad hoc -s adjectives (`data/answers-rejected.txt`, with reasons). Vulgar, sexual, insulting and sensitive words are kept.
 - **Licenses.** Magyar Ispell is MPL 2.0 or LGPL 3+; the generated word lists carry the same terms. FrequencyWords (OpenSubtitles 2018) is CC BY-SA 4.0 and is used only to rank and filter, never shipped. Attribution: `NOTICE.md` and the help dialog.
 - **Guess list.** Besides headwords, the guesses include words formed from a headword with a common derivational suffix (-ás/-és, -ság/-ség, -s, -ó/-ő, -cska/-cske) that occur at least 5 times in the frequency list, e.g. *futás*, *hűség*, *almás*, *ápoló*. The suffix boundary is known, so *gazság* splits as g·a·z·s·á·g.
-- **Colors.** Green `#538d4e`, yellow `#a8901f`, gray; high-contrast option: orange `#f5793a` and blue `#85c0f9` with black text. Correct tiles and keys also get a bar, present ones a dot.
+- **Colors.** Green `#467e40` and gray `#6e7275` with white text, yellow `#c9b458` with dark text (every key label has at least 4.5:1 contrast); high-contrast option: orange `#f5793a` and blue `#85c0f9` with black text. Correct tiles and keys also get a bar, present ones a dot.
+- **`.,` is rejected at the `,`:** the row shakes as soon as the sequence becomes invalid, and the next key is typed normally, so `.,o` types `o`.
+- **Doubled digraphs typed out are accepted:** SZ SZ on the on-screen keyboard gives `aszszony`, which is looked up as *asszony*.
+- **The daily order is append-only** (`scripts/lib/daily-order.ts`): rebuilding the word lists keeps every word on its day, gives the day of a removed answer to a new one, and appends the other new answers in a seeded shuffle. The build warns if a day already played changes.
 - **Launch date: 2026-12-20** (`LAUNCH_DATE` in `src/config.ts`).
 
 ## 12. Deferred ideas

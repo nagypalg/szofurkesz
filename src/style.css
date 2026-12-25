@@ -9,12 +9,13 @@
   --key-text: #1a1a1b;
   --dialog-bg: #ffffff;
   --shadow: rgb(0 0 0 / 0.2);
-  --correct: #538d4e;
-  --present: #a8901f;
-  --absent: #787c7e;
+  /* Key labels are normal-size text: at least 4.5:1 contrast with their text color. */
+  --correct: #467e40;
+  --present: #c9b458;
+  --absent: #6e7275;
   --on-state: #ffffff;
   --on-correct: var(--on-state);
-  --on-present: var(--on-state);
+  --on-present: #1a1a1b;
   /* Must match REVEAL_STEP_MS and FLIP_MS in src/ui/board.ts. */
   --reveal-step: 250ms;
   --flip-duration: 500ms;
@@ -29,7 +30,7 @@
     --muted: #9a9c9e;
     --border: #3a3a3c;
     --border-filled: #565758;
-    --key-bg: #818384;
+    --key-bg: #6c6e70;
     --key-text: #f8f8f8;
     --dialog-bg: #1f1f20;
     --shadow: rgb(0 0 0 / 0.6);
@@ -376,6 +377,36 @@ button {
 .load-error {
   padding: 16px;
   text-align: center;
+}
+
+/* Phones in landscape: board and keyboard side by side, or the keyboard leaves no room for the board. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #app {
+    max-width: 1000px;
+  }
+
+  .header {
+    height: 40px;
+  }
+
+  .modes {
+    padding-top: 4px;
+  }
+
+  .main {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .board-container {
+    align-self: stretch;
+  }
+
+  .keyboard {
+    flex: 1;
+    max-width: 500px;
+    padding-top: 6px;
+  }
 }
 
 /* Keyboard */

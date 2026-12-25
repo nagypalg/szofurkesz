@@ -3,7 +3,15 @@ import { answerIndex, dayNumber, msUntilNextDay } from '../daily.ts';
 import { Game } from '../game.ts';
 import { ALPHABET } from '../letters.ts';
 import { share, shareText } from '../share.ts';
-import { currentStreak, loadState, recordDaily, recordPractice, saveState, type SavedState } from '../storage.ts';
+import {
+  STORAGE_KEY,
+  currentStreak,
+  loadState,
+  recordDaily,
+  recordPractice,
+  saveState,
+  type SavedState,
+} from '../storage.ts';
 import { TypingBuffer, type KeyOutcome } from '../typing.ts';
 import type { WordData, WordEntry } from '../words.ts';
 import { Board, STATE_LABEL } from './board.ts';
@@ -24,7 +32,7 @@ const percent = (part: number, whole: number) => (whole === 0 ? '0' : String(Mat
 
 export class App {
   readonly #words: WordData;
-  readonly #state: SavedState;
+  #state: SavedState;
   readonly #board = new Board(byId('board'));
   readonly #keyboard: Keyboard;
   readonly #dialog = new Dialog();
@@ -62,6 +70,10 @@ export class App {
       button.addEventListener('click', () => this.#setMode(button.dataset.mode as Mode));
     }
     document.addEventListener('visibilitychange', () => this.#checkDay());
+    // Another tab saved: take its state, so that saving here does not overwrite its progress.
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY) this.#reload();
+    });
     setInterval(() => this.#checkDay(), 30_000);
 
     this.#applySettings();
@@ -105,6 +117,14 @@ export class App {
 
   #save(): void {
     saveState(this.#state);
+  }
+
+  #reload(): void {
+    this.#state = loadState();
+    this.#daily = this.#dailyGame();
+    this.#practice = this.#restorePractice() ?? this.#newPracticeGame();
+    this.#applySettings();
+    this.#render();
   }
 
   #render(): void {
@@ -270,6 +290,8 @@ export class App {
     if (this.#mode === 'daily') {
       const countdown = el('span', { class: 'countdown' });
       const tick = () => {
+        // Past midnight: the next game starts, which closes this dialog.
+        if (dayNumber(Date.now()) !== this.#day) return this.#checkDay();
         const left = Math.ceil(msUntilNextDay(Date.now()) / 1000);
         const units = [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60];
         countdown.textContent = units.map((n) => String(n).padStart(2, '0')).join(':');

@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'szofurkesz';
+export const STORAGE_KEY = 'szofurkesz';
 
 export interface DailyStats {
   played: number;

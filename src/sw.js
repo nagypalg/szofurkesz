@@ -1,7 +1,11 @@
 // Offline support. Hashed build assets never change, so they are served from the cache first; everything else
 // (the page, the word lists, the manifest) comes from the network when possible, with the cache as fallback.
-const CACHE = 'szofurkesz-v1';
-const PRECACHE = ['./', './words/answers.txt', './words/guesses.txt', './manifest.webmanifest', './icon.svg'];
+//
+// Template: the build (vite.config.ts) fills in the cache name, which changes with every build that changes
+// the assets, and the files to precache, so that the first visit already works offline. Activating a new
+// version deletes the old caches with the assets of earlier builds.
+const CACHE = '__CACHE__';
+const PRECACHE = __PRECACHE__;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));

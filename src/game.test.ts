@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Game } from './game.ts';
 import { ALPHABET } from './letters.ts';
 import { TypingBuffer } from './typing.ts';
-import type { WordEntry } from './words.ts';
+import { guessIndex, type WordEntry } from './words.ts';
 
 const entry = (raw: string, letters: string): WordEntry => ({ raw, letters: letters.split(' ') });
 const WORDS = [
@@ -14,7 +14,7 @@ const WORDS = [
   entry('sakál', 's a k á l'),
   entry('szalon', 'sz a l o n'),
 ].filter((w) => w.letters.length === 5);
-const GUESSES = new Map(WORDS.map((w) => [w.raw, w]));
+const GUESSES = guessIndex(WORDS);
 const answer = (raw: string) => GUESSES.get(raw)!;
 
 describe('Game', () => {
@@ -26,6 +26,15 @@ describe('Game', () => {
     const result = game.submit(buffer.raw);
     expect(result.ok && result.row.letters).toEqual(['p', 'á', 'c', 's', 'ó']);
     expect(result.ok && result.row.states).toEqual(['absent', 'present', 'absent', 'present', 'absent']);
+  });
+
+  it('accepts a doubled digraph typed as two digraph keys, keeping the word as spelled', () => {
+    const buffer = new TypingBuffer(5, new Set(ALPHABET));
+    for (const letter of ['a', 'sz', 'sz', 'o', 'ny']) buffer.insert(letter);
+    expect(buffer.raw).toBe('aszszony');
+    const game = new Game(answer('karol'), GUESSES, 6);
+    const result = game.submit(buffer.raw);
+    expect(result.ok && result.row).toMatchObject({ raw: 'asszony', letters: ['a', 'sz', 'sz', 'o', 'ny'] });
   });
 
   it('rejects unknown words, telling short input apart', () => {
